@@ -1,6 +1,6 @@
 # King County refactoring: project notes
 
-_Last updated: 15 Nov 2026_
+_Last updated: 22 Dec 2026_
 
 ## Project
 **From notebook to pipeline.** A working but messy notebook predicts King County house prices.
@@ -56,3 +56,4 @@ Sources: refactored notebook outputs (cells 3, 7, 8), `SOLUTION.md`, `README.md`
   stack, Dockerfile and Docker Image CI added; PR #1 merged.
 - 10 Nov 2026: project presentation added, plus a 5-slide version.
 - 15 Nov 2026: project notes created.
+- 22 Dec 2026: changes since the last notes update: Remove per-project slide deck; Portainer stack: host port default matches .env and the central probe; Portainer stack: API on 127.0.0.1 only; Save refactored notebook outputs with the new error maps; +3 more.
