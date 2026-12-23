@@ -20,10 +20,15 @@ from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
-from king_county.cleaning import RAW_DATA_PATH, drop_implausible_bedrooms, load_data
+from king_county.cleaning import (
+    PROJECT_ROOT,
+    RAW_DATA_PATH,
+    drop_implausible_bedrooms,
+    load_data,
+)
 from king_county.pipeline import TARGET, make_feature_pipeline
 
-MODEL_PATH = Path("model/model.bin")
+MODEL_PATH = PROJECT_ROOT / "model" / "model.bin"
 
 # Same search space and split as the notebook.
 PARAM_GRID = {

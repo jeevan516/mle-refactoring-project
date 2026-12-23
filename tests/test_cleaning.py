@@ -51,3 +51,13 @@ def test_clean_data_leaves_no_missing_values(raw_houses):
     result = clean_data(raw_houses)
     assert len(result) == 4
     assert not result.isna().any().any()
+
+
+def test_default_paths_work_from_any_directory(tmp_path, monkeypatch):
+    from king_county.cleaning import PROJECT_ROOT, RAW_DATA_PATH, load_data
+    from king_county.model import MODEL_PATH
+
+    monkeypatch.chdir(tmp_path)
+    assert RAW_DATA_PATH.is_absolute()
+    assert MODEL_PATH.parent == PROJECT_ROOT / "model"
+    assert len(load_data(RAW_DATA_PATH).head()) == 5

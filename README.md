@@ -141,6 +141,9 @@ Train the model, print its test scores, and save it to `model/model.bin`:
 uv run python -m king_county.model
 ```
 
+Paths are resolved from the project root, so this works from any folder. Use `--data` / `--output`
+(or the `KING_COUNTY_DATA` environment variable) to train on another CSV or save elsewhere.
+
 Load the saved model and predict prices from raw house records (the CSV's columns, without `price`):
 
 ```python

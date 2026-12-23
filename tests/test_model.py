@@ -21,7 +21,7 @@ def split():
 
 
 def test_split_data_holds_out_30_percent(split):
-    X_train, X_test, y_train, y_test = split
+    X_train, X_test, y_train, _y_test = split
     assert len(X_test) == pytest.approx(0.3 * (len(X_train) + len(X_test)), abs=1)
     assert "price" not in X_train
     assert len(X_train) == len(y_train)
