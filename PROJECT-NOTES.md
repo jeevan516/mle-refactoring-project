@@ -1,6 +1,6 @@
 # King County refactoring: project notes
 
-_Last updated: 22 Dec 2026_
+_Last updated: 23 Dec 2026_
 
 ## Project
 **From notebook to pipeline.** A working but messy notebook predicts King County house prices.
@@ -37,7 +37,7 @@ an API and Docker as stretch goals.
 | Mean cross-validation R² | **0.828** |
 | Test R² | **0.845** (original notebook 0.844; small gap from fixing a data leak) |
 | Test MAE / RMSE | **$94,808** / **$143,443** |
-| Tests | **37 / 37 pass**: 24 package + 13 API (re-run 15 Nov 2026) |
+| Tests | **40 / 40 pass**: 26 package + 14 API (re-run 23 Dec 2026) |
 | CI (`docker-image.yml`) | builds the test and training images, runs tests in Docker, starts the API and checks `/` and `/houses` |
 
 Sources: refactored notebook outputs (cells 3, 7, 8), `SOLUTION.md`, `README.md`,
@@ -50,6 +50,8 @@ Sources: refactored notebook outputs (cells 3, 7, 8), `SOLUTION.md`, `README.md`
 - Use the sale date (month or season); drop the redundant `sqft_basement`.
 - Add a `/predict` endpoint; the API stores 5 features but the model needs 19.
 - Alembic migrations instead of `create_all`; run the pytest suite in CI on every pull request.
+- Track training runs in MLflow (parameters, CV and test scores, the skops model) instead of only printing them.
+- Serve the trained model from the API: load `model/model.bin` at startup and accept the 19 model features.
 
 ## Update log
 - 27 Oct 2026: notebook refactored into a pipeline with API, Docker and tests; Portainer
@@ -57,3 +59,4 @@ Sources: refactored notebook outputs (cells 3, 7, 8), `SOLUTION.md`, `README.md`
 - 10 Nov 2026: project presentation added, plus a 5-slide version.
 - 15 Nov 2026: project notes created.
 - 22 Dec 2026: changes since the last notes update: Remove per-project slide deck; Portainer stack: host port default matches .env and the central probe; Portainer stack: API on 127.0.0.1 only; Save refactored notebook outputs with the new error maps; +3 more.
+- 23 Dec 2026: cleanup — security checks, duplicate code, data and model paths anchored to the project root (`KING_COUNTY_DATA` overrides the CSV), tornado and opentelemetry-api upgraded (CVEs), 1 new path test, unused test variable fixed.

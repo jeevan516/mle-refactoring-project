@@ -4,11 +4,17 @@ Every function takes a DataFrame and returns a new one, so the steps can be
 chained, tested in isolation, and reused inside a scikit-learn pipeline.
 """
 
+import os
 from pathlib import Path
 
 import pandas as pd
 
-RAW_DATA_PATH = Path("data/King_County_House_prices_dataset.csv")
+# Paths are anchored to the project root, so scripts and notebooks work from any
+# working directory. KING_COUNTY_DATA points the code at another CSV.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DATA_PATH = Path(
+    os.environ.get("KING_COUNTY_DATA", PROJECT_ROOT / "data" / "King_County_House_prices_dataset.csv")
+)
 
 # The notebook found one listing with 33 bedrooms, 2 bathrooms and 1,620 sqft
 # and dropped it as a data-entry error. Any count above this limit is treated
